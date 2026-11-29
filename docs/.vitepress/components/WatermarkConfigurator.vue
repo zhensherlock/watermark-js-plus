@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Check, CopyDocument, Hide, RefreshLeft, View } from '@element-plus/icons-vue'
-import { ElButton } from 'element-plus'
+import { ElButton, ElMessage } from 'element-plus'
 import cloneDeep from 'lodash/cloneDeep'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
@@ -102,13 +102,21 @@ async function renderPreview() {
     monitorProtection: false,
   }
 
-  if (!previewWatermark) {
-    previewWatermark = new Watermark(runtimeOptions)
-    await previewWatermark.create()
-    return
+  try {
+    if (previewWatermark) {
+      await previewWatermark.changeOptions(runtimeOptions)
+    } else {
+      previewWatermark = new Watermark(runtimeOptions)
+      await previewWatermark.create()
+    }
+  } catch {
+    ElMessage.error(
+      t(
+        'The watermark preview could not be rendered. Check the content or try another image.',
+        '无法渲染水印预览，请检查水印内容或更换图片。',
+      ),
+    )
   }
-
-  await previewWatermark.changeOptions(runtimeOptions)
 }
 
 function handleOptionsChange(options: Partial<WatermarkOptions>) {
