@@ -571,6 +571,8 @@ description: >-
 
 For precise API details, see [ImageWatermark options](/config/#image-watermark-options) and the applicable methods in [Watermark methods](/config/function).
 
+If the watermark image fails to load, `create()` rejects and leaves the target image unchanged. Catch the error before retrying or choosing a different watermark image.
+
 ## Text Watermark
 
 ```html
@@ -1752,6 +1754,8 @@ description: 使用 ImageWatermark API 将文本或图片水印直接绘制到�
 # 图片水印
 
 精确的 API 说明参见 [ImageWatermark 配置项](/zh/config/#image-watermark-options)及 [Watermark 方法](/zh/config/function)中的适用方法。
+
+如果水印图片加载失败，`create()` 返回的 Promise 会被拒绝，且不会修改目标图片。请捕获错误后重试，或改用其他水印图片。
 
 ## 文本水印
 
