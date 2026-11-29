@@ -1,3 +1,14 @@
+## [1.6.8](https://github.com/zhensherlock/watermark-js-plus/compare/v1.6.7...v1.6.8) (2026-11-29)
+
+### 🎫 Chores | 其他更新
+
+* update dependencies ([3a60c5a](https://github.com/zhensherlock/watermark-js-plus/commit/3a60c5a1ee4afd0fa42f50d2f41e30fc31e206ed))
+
+### 🐛 Bug Fixes | Bug 修复
+
+* **docs:** handle watermark image load errors ([94e91c8](https://github.com/zhensherlock/watermark-js-plus/commit/94e91c81bc75a2deabb124dcc861889d68c533f4))
+* reject when a watermark image fails to load ([dafbef0](https://github.com/zhensherlock/watermark-js-plus/commit/dafbef0a596157f4536e256198260890a265446d))
+
 ## [1.6.7](https://github.com/zhensherlock/watermark-js-plus/compare/v1.6.6...v1.6.7) (2026-11-25)
 
 
