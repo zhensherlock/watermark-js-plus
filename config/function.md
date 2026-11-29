@@ -23,6 +23,7 @@ description: >-
   * Handles both fixed (body/html) and custom parent elements
   * Sets up MutationObserver if mutationObserve=true
   * Triggers `onSuccess` callback only on first creation
+  * Rejects if the watermark image or the image generated from rich text fails to load
 * **Returns**: `Promise<void>`
 * **Example**:
 
@@ -68,6 +69,7 @@ description: >-
   * `append` merges into previous explicit options
   * Enables protection if monitorProtection=true
   * Recreates watermark if redraw=true
+  * Propagates image loading errors from `create()` when `redraw` is `true`
 * **Returns**: `Promise<void>`
 * **Example**:
 

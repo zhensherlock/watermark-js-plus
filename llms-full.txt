@@ -535,16 +535,22 @@ watermark.create()
 
 ## CDN Usage
 
-Using jsDelivr CDN:
+Using jsDelivr CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.7/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
 ```
 
-Using unpkg CDN:
+Using unpkg CDN
 
 ```html
-<script src="https://unpkg.com/watermark-js-plus@1.6.7/dist/index.iife.min.js"></script>
+<script src="https://unpkg.com/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
+```
+
+Using cdnjs CDN
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/watermark-js-plus/1.6.8/index.iife.min.js"></script>
 ```
 
 Usage example:
@@ -678,7 +684,7 @@ The IE build includes a software fallback for the `overlay` and `color-burn` can
 
 ```html
 <!-- import JavaScript -->
-<script src="https://www.unpkg.com/watermark-js-plus@1.6.7/dist/ie/index.iife.min.js"></script>
+<script src="https://www.unpkg.com/watermark-js-plus@1.6.8/dist/ie/index.iife.min.js"></script>
 ```
 
 > We recommend our users to lock version when using CDN. Please refer to [unpkg.com](https://unpkg.com/) for more information.
@@ -1042,6 +1048,7 @@ description: >-
   * Handles both fixed (body/html) and custom parent elements
   * Sets up MutationObserver if mutationObserve=true
   * Triggers `onSuccess` callback only on first creation
+  * Rejects if the watermark image or the image generated from rich text fails to load
 * **Returns**: `Promise<void>`
 * **Example**:
 
@@ -1087,6 +1094,7 @@ description: >-
   * `append` merges into previous explicit options
   * Enables protection if monitorProtection=true
   * Recreates watermark if redraw=true
+  * Propagates image loading errors from `create()` when `redraw` is `true`
 * **Returns**: `Promise<void>`
 * **Example**:
 
@@ -1583,6 +1591,7 @@ description: 查阅 Watermark 和 BlindWatermark 的实例方法，以及 ImageW
   * 处理固定（body/html）和自定义父元素
   * 如果mutationObserve=true，则设置MutationObserver
   * 仅在首次创建时触发 `onSuccess` 回调
+  * 如果水印图片或富文本生成的图片加载失败，返回的 Promise 会被拒绝
 * **返回**: `Promise<void>`
 * **示例**:
 
@@ -1628,6 +1637,7 @@ description: 查阅 Watermark 和 BlindWatermark 的实例方法，以及 ImageW
   * `append` 会合并到之前的显式配置
   * 如果 monitorProtection=true，则启用保护
   * 如果 redraw=true，则重新创建水印
+  * 当 `redraw` 为 `true` 时，`create()` 中的图片加载错误会使返回的 Promise 被拒绝
 * **返回**: `Promise<void>`
 * **示例**:
 
@@ -1904,16 +1914,22 @@ watermark.create()
 
 ## CDN 引入
 
-使用 jsDelivr CDN:
+使用 jsDelivr CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.7/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
 ```
 
-使用 unpkg CDN:
+使用 unpkg CDN
 
 ```html
-<script src="https://unpkg.com/watermark-js-plus@1.6.7/dist/index.iife.min.js"></script>
+<script src="https://unpkg.com/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
+```
+
+使用 cdnjs CDN
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/watermark-js-plus/1.6.8/index.iife.min.js"></script>
 ```
 
 使用示例:
@@ -1954,7 +1970,7 @@ IE 版本为暗水印解析使用的 `overlay` 和 `color-burn` Canvas 混合模
 
 ```html
 <!-- import JavaScript -->
-<script src="https://www.unpkg.com/watermark-js-plus@1.6.7/dist/ie/index.iife.min.js"></script>
+<script src="https://www.unpkg.com/watermark-js-plus@1.6.8/dist/ie/index.iife.min.js"></script>
 ```
 
 > 我们建议使用 CDN 引入用户在链接地址上锁定版本，以免将来插件升级时受到非兼容性更新的影响。锁定版本的方法请查看 [unpkg.com](https://unpkg.com/)。

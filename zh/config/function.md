@@ -21,6 +21,7 @@ description: 查阅 Watermark 和 BlindWatermark 的实例方法，以及 ImageW
   * 处理固定（body/html）和自定义父元素
   * 如果mutationObserve=true，则设置MutationObserver
   * 仅在首次创建时触发 `onSuccess` 回调
+  * 如果水印图片或富文本生成的图片加载失败，返回的 Promise 会被拒绝
 * **返回**: `Promise<void>`
 * **示例**:
 
@@ -66,6 +67,7 @@ description: 查阅 Watermark 和 BlindWatermark 的实例方法，以及 ImageW
   * `append` 会合并到之前的显式配置
   * 如果 monitorProtection=true，则启用保护
   * 如果 redraw=true，则重新创建水印
+  * 当 `redraw` 为 `true` 时，`create()` 中的图片加载错误会使返回的 Promise 被拒绝
 * **返回**: `Promise<void>`
 * **示例**:
 
