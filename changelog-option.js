@@ -1,7 +1,5 @@
-const compareFunc = require('compare-func')
-
 module.exports = {
-  writerOpts: {
+  writer: {
     transform: (commit, context) => {
       let discard = true
       const issues = []
@@ -81,7 +79,5 @@ module.exports = {
     groupBy: 'type',
     commitGroupsSort: 'title',
     commitsSort: ['scope', 'subject'],
-    noteGroupsSort: 'title',
-    notesSort: compareFunc,
   },
 }

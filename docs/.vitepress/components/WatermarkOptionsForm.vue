@@ -602,6 +602,7 @@ import {
   ElIcon,
   ElInput,
   ElInputNumber,
+  ElMessage,
   ElOption,
   ElSelect,
   ElSlider,
@@ -704,6 +705,8 @@ const uploadImage = ref<UploadInstance>()
 let eventTimer: ReturnType<typeof setTimeout> | undefined
 
 const handleChangeForm = (newValue: typeof form) => {
+  const advancedStyle = newValue.data.advancedStyle
+  const patternMissing = advancedStyle?.type === 'pattern' && !advancedStyle.params?.pattern?.image
   const outputData = {
     ...pick(newValue.data, basicOptionKeys),
     ...(newValue.data.contentType === 'rich-text' ? pick(newValue.data, richTextOptionKeys) : null),
@@ -711,7 +714,7 @@ const handleChangeForm = (newValue: typeof form) => {
     ...(newValue.position.enabled ? pick(newValue.data, positionOptionKeys) : null),
     ...(newValue.style.enabled ? pick(newValue.data, styleOptionKeys) : null),
     ...(newValue.shadow.enabled ? pick(newValue.data, shadowOptionKeys) : null),
-    ...(newValue.advancedStyle.enabled ? pick(newValue.data, advancedStyleOptionKeys) : null),
+    ...(newValue.advancedStyle.enabled && !patternMissing ? pick(newValue.data, advancedStyleOptionKeys) : null),
     ...(newValue.extra.enabled ? pick(newValue.data, extraOptionKeys) : null),
   }
 
@@ -725,11 +728,15 @@ const handleChangeForm = (newValue: typeof form) => {
 
 watch(form, handleChangeForm, { deep: true })
 
-const handleChangePatternImage = (uploadFile: UploadFile) => {
-  if (uploadFile.url) {
-    loadImage(uploadFile.url).then(image => {
-      form.data.advancedStyle!.params!.pattern!.image = image
-    })
+const handleChangePatternImage = async (uploadFile: UploadFile) => {
+  if (!uploadFile.url) {
+    return
+  }
+
+  try {
+    form.data.advancedStyle!.params!.pattern!.image = await loadImage(uploadFile.url)
+  } catch {
+    ElMessage.error(t('The pattern image could not be loaded. Try another file.', '无法加载图案图片，请更换文件。'))
   }
 }
 

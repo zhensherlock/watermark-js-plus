@@ -149,10 +149,12 @@ BlindWatermark.decode({
 
 ## CDN
 
+`watermark-js-plus` is available on [cdnjs](https://cdnjs.com/libraries/watermark-js-plus).
+
 Pin the package version when loading it from a CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.7/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
 <script>
   const watermark = new WatermarkPlus.Watermark({
     content: 'Confidential',
