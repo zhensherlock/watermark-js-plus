@@ -4,6 +4,28 @@ import { Watermark } from '../../src/core/watermark'
 import { sleep } from '../utils'
 
 describe('core watermark module', () => {
+  test('append mode redraws with frozen caller options', async () => {
+    const parent = document.createElement('div')
+    document.body.appendChild(parent)
+    const options = Object.freeze({
+      parent,
+      content: 'watermark',
+      zIndex: 1,
+    })
+    const watermark = new Watermark(options)
+    try {
+      await watermark.create()
+      expect((parent.lastElementChild as HTMLElement).style.zIndex).toBe('1')
+
+      await watermark.changeOptions({ zIndex: 2 }, 'append')
+      expect((parent.lastElementChild as HTMLElement).style.zIndex).toBe('2')
+      expect(options.zIndex).toBe(1)
+    } finally {
+      watermark.destroy()
+      parent.remove()
+    }
+  })
+
   test('parent sibling mutation should not recreate watermark', async () => {
     const parentElement = document.createElement('div')
     document.body.appendChild(parentElement)

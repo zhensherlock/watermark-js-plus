@@ -128,13 +128,7 @@ class Watermark {
   }
 
   protected initConfigData(args: Partial<WatermarkOptions>, mode: ChangeOptionsMode = 'overwrite') {
-    if (mode === 'append') {
-      Object.keys(args).forEach(key => {
-        this.props && (this.props[key as keyof WatermarkOptions] = <never>args[key as keyof WatermarkOptions])
-      })
-    } else {
-      this.props = args
-    }
+    this.props = mode === 'append' ? { ...this.props, ...args } : args
     this.options = {
       ...initialOptions,
       ...this.props,
