@@ -7,7 +7,7 @@ description: Reference the Watermark and BlindWatermark instance methods and the
 
 # Watermark Methods
 
-`Watermark` and `BlindWatermark` support every method below. `ImageWatermark` supports only `create()` and `destroy()`.
+The methods and lifecycle callbacks below apply to `Watermark` and `BlindWatermark`. For an existing `<img>`, see [ImageWatermark methods](#image-watermark-methods).
 
 **Related:** [Watermark guide](/guide/watermark) · [Image watermark guide](/guide/image) · [Watermark Configurator](/tools/watermark-configurator)
 
@@ -21,7 +21,7 @@ description: Reference the Watermark and BlindWatermark instance methods and the
   - Applies defensive CSS (!important flags, pointer-events: none)
   - Handles both fixed (body/html) and custom parent elements
   - Sets up MutationObserver if mutationObserve=true
-  - Triggers `onSuccess` callback only on first creation
+  - Calls `onSuccess` on the first successful creation and again after an explicit `destroy()` followed by a new creation
   - Rejects if the watermark image or the image generated from rich text fails to load
 - **Returns**: `Promise<void>`
 - **Example**:
@@ -59,7 +59,7 @@ description: Reference the Watermark and BlindWatermark instance methods and the
   - redraw: boolean - Whether to recreate immediately (default: true)
 - **Behavior**:
   - `overwrite` replaces previous explicit options, so omitted values return to defaults
-  - `append` merges into previous explicit options
+  - `append` shallowly merges the new options with the previous ones. A new `gridLayoutOptions` object replaces the entire previous object. The merge leaves the caller's options unchanged.
   - Enables protection if monitorProtection=true
   - Recreates watermark if redraw=true
   - Propagates image loading errors from `create()` when `redraw` is `true`
@@ -82,7 +82,16 @@ description: Reference the Watermark and BlindWatermark instance methods and the
   - CSS !important overrides
 
 - **Lifecycle Callbacks**:
-  - `onSuccess`: After successful creation
+  - `onSuccess`: After the first successful creation, including a fresh creation after `destroy()`
   - `onBeforeDestroy`: Before removal
   - `onDestroyed`: After removal
   - `onObserveError`: When MutationObserver fails
+
+## ImageWatermark methods {#image-watermark-methods}
+
+Pass a loaded `HTMLImageElement` as [`dom`](/config/#image-watermark-options). The instance has two methods.
+
+- `await watermark.create()` draws the watermark and replaces the image's `src` with a PNG data URL. The promise rejects if the watermark image fails to load. Repeated calls after a successful draw have no effect until `destroy()`.
+- `watermark.destroy()` restores the `src` saved when you constructed the instance. Wait for `create()` to finish before restoring the image.
+
+`ImageWatermark` has no `check()` or `changeOptions()` method. It does not install a DOM observer or call `onSuccess`, `onBeforeDestroy`, `onDestroyed`, or `onObserveError`. Use `await` and `try…catch` to handle completion and errors.

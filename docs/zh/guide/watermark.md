@@ -164,6 +164,8 @@ const handleRemoveChildElementWatermark = () => {
 
 使用[水印配置生成器](/zh/tools/watermark-configurator)可以交互式调整参数并生成初始化代码。精确的 API 说明参见 [Watermark 配置项](/zh/config/)和 [Watermark 方法](/zh/config/function)。
 
+请在 ES 模块或异步函数中运行以下示例。等 `create()` 完成后再更新或移除水印。需要移除时（例如组件卸载时）再调用 `destroy()`。
+
 ## 文本水印
 
 <div class="text-watermark">
@@ -201,9 +203,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -238,9 +240,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".multiline-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -270,9 +272,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('水印绘制失败，请检查图片或水印内容。', error)
+}
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".image-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -301,9 +307,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('水印绘制失败，请检查图片或水印内容。', error)
+}
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".rich-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -332,9 +342,9 @@ const watermark = new Watermark({
   movable: true
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <div class="parent-element" style="border: 1px solid #333;width: 400px;height: 400px;margin-top: 10px;position: relative;overflow: hidden;">
   <div class="scroll-list" style="overflow: auto;width: 400px;height: 400px;">

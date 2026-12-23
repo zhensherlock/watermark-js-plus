@@ -40,9 +40,9 @@ const watermark = new Watermark({
 })
 ```
 
-3. 添加水印到页面
+3. 在 ES 模块或异步函数中创建水印，等创建完成后再更新或移除。
 ```ts
-watermark.create()
+await watermark.create()
 ```
 
 ## CDN 引入
@@ -67,11 +67,11 @@ watermark.create()
 
 使用示例:
 
-```ts
+```js
 const watermark = new WatermarkPlus.Watermark({
   content: 'hello my watermark',
   width: 200,
   height: 200
 })
-watermark.create();
+watermark.create().catch(console.error)
 ```

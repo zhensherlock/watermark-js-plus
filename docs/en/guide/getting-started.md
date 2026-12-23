@@ -40,9 +40,9 @@ const watermark = new Watermark({
 })
 ```
 
-3. Add watermark to page
+3. Create the watermark in an ES module or an async function. Wait for it to finish before updating or removing it.
 ```ts
-watermark.create()
+await watermark.create()
 ```
 
 ## CDN Usage
@@ -67,11 +67,11 @@ Using cdnjs CDN
 
 Usage example:
 
-```ts
+```js
 const watermark = new WatermarkPlus.Watermark({
   content: 'hello my watermark',
   width: 200,
   height: 200
 })
-watermark.create();
+watermark.create().catch(console.error)
 ```

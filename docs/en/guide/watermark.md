@@ -218,6 +218,8 @@ const handleRemoveChildElementWatermark = () => {
 
 Use the [Watermark Configurator](/tools/watermark-configurator) to adjust options interactively and generate initialization code. For precise API details, see [Watermark options](/config/) and [Watermark methods](/config/function).
 
+Run these examples in an ES module or an async function. Wait for `create()` to finish before updating or removing the watermark. Call `destroy()` when you want to remove it, for example when the component unmounts.
+
 ## Text Watermark
 
 <div class="text-watermark">
@@ -255,9 +257,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -292,9 +294,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".multiline-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -324,9 +326,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('Could not render the watermark. Check the image or content.', error)
+}
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".image-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -355,9 +361,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('Could not render the watermark. Check the image or content.', error)
+}
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".rich-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -386,9 +396,9 @@ const watermark = new Watermark({
   movable: true
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <div class="parent-element" style="border: 1px solid #333;width: 400px;height: 400px;margin-top: 10px;position: relative;overflow: hidden;">
   <div class="scroll-list" style="overflow: auto;width: 400px;height: 400px;">

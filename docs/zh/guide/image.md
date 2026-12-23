@@ -76,9 +76,11 @@ const handleRemoveImageWatermark = () => {
 
 <el-backtop></el-backtop>
 
-精确的 API 说明参见 [ImageWatermark 配置项](/zh/config/#image-watermark-options)及 [Watermark 方法](/zh/config/function)中的适用方法。
+参阅 [ImageWatermark 配置项](/zh/config/#image-watermark-options)和 [ImageWatermark 方法](/zh/config/function#image-watermark-methods)。
 
 如果水印图片加载失败，`create()` 返回的 Promise 会被拒绝，且不会修改目标图片。请捕获错误后重试，或改用其他水印图片。
+
+请在 ES 模块或异步函数中运行以下示例。需要恢复原图时再调用 `watermark.destroy()`，例如在用户点击移除按钮时调用。
 
 ## 文本水印
 
@@ -89,27 +91,33 @@ const handleRemoveImageWatermark = () => {
 ```
 
 ```js
-import { ImageWatermark } from 'watermark-js-plus' // import watermark plugin
+import { ImageWatermark } from 'watermark-js-plus'
 
-const imgDom = document.querySelector('.text-watermark-image');
-await imgDom.decode()
+const imgDom = document.querySelector('.text-watermark-image')
+if (!(imgDom instanceof HTMLImageElement)) {
+  throw new Error('未找到目标图片。')
+}
 
-const watermark = new ImageWatermark({
-  content: 'my text watermark',
-  width: imgDom.width,
-  height: imgDom.height,
-  dom: imgDom,
-  rotate: 0,
-  translatePlacement: 'bottom-end',
-  fontColor: '#fff',
-  globalAlpha: 0.5,
-  fontSize: '30px',
-  crossOrigin: true
-})
+try {
+  await imgDom.decode()
+  const watermark = new ImageWatermark({
+    content: 'my text watermark',
+    width: imgDom.width,
+    height: imgDom.height,
+    dom: imgDom,
+    rotate: 0,
+    translatePlacement: 'bottom-end',
+    fontColor: '#fff',
+    globalAlpha: 0.5,
+    fontSize: '30px',
+    crossOrigin: true
+  })
+  await watermark.create()
 
-await watermark.create() // 添加水印
-
-watermark.destroy() // 删除水印
+  // watermark.destroy()
+} catch (error) {
+  console.error('请检查目标图片和水印素材。', error)
+}
 ```
 
 <div>
@@ -132,26 +140,32 @@ watermark.destroy() // 删除水印
 ```
 
 ```js
-import { ImageWatermark } from 'watermark-js-plus' // import watermark plugin
+import { ImageWatermark } from 'watermark-js-plus'
 
-const imgDom = document.querySelector('.image-watermark-image');
-await imgDom.decode()
+const imgDom = document.querySelector('.image-watermark-image')
+if (!(imgDom instanceof HTMLImageElement)) {
+  throw new Error('未找到目标图片。')
+}
 
-const watermark = new ImageWatermark({
-  contentType: 'image',
-  image: 'https://cdn.jsdelivr.net/gh/zhensherlock/oss@main/uPic/github-mkWBiK.png',
-  imageWidth: 200,
-  width: imgDom.width,
-  height: imgDom.height,
-  dom: imgDom,
-  rotate: 0,
-  translatePlacement: 'bottom-end',
-  crossOrigin: true
-})
+try {
+  await imgDom.decode()
+  const watermark = new ImageWatermark({
+    contentType: 'image',
+    image: 'https://cdn.jsdelivr.net/gh/zhensherlock/oss@main/uPic/github-mkWBiK.png',
+    imageWidth: 200,
+    width: imgDom.width,
+    height: imgDom.height,
+    dom: imgDom,
+    rotate: 0,
+    translatePlacement: 'bottom-end',
+    crossOrigin: true
+  })
+  await watermark.create()
 
-await watermark.create() // 添加水印
-
-watermark.destroy() // 删除水印
+  // watermark.destroy()
+} catch (error) {
+  console.error('请检查目标图片和水印素材。', error)
+}
 ```
 
 <div>
