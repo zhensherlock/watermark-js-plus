@@ -1,47 +1,32 @@
 import { defineStore } from 'pinia'
-import _ from 'lodash'
-import { Watermark, BlindWatermark } from '../../../src';
-import type { WatermarkOptions, ChangeOptionsMode } from '../../../src'
+import { shallowRef } from 'vue'
+import { BlindWatermark, Watermark } from '../../../src'
+import type { ChangeOptionsMode, CreateWatermarkModeType, WatermarkOptions } from '../../../src'
+import { useWatermarkActions } from '../composables/useWatermarkActions'
 
-const useAppStore = defineStore('app', {
-  state: () => {
-    return {
-      watermark: null as unknown as Watermark | BlindWatermark,
-    }
-  },
-  getters: {},
-  actions: {
-    createWatermark(args: Partial<WatermarkOptions>, mode = 'default') {
-      if (this.watermark) {
-        this.watermark.destroy()
-      }
-      if (_.isUndefined(args.monitorProtection)) {
-        args.monitorProtection = true
-      }
-      // if (mode === 'blind') {
-      //   args.globalAlpha = 0.015560149680823086824
-      //   args.mode = 'blind'
-      // }
-      // this.watermark = new Watermark(args)
-      this.watermark = mode === 'default' ? new Watermark(args) : new BlindWatermark(args)
-      this.watermark.create()
-    },
-    changeWatermark(args: Partial<WatermarkOptions> = {}, mode: ChangeOptionsMode = 'overwrite', redraw: boolean = true) {
-      if (!this.watermark) {
-        return
-      }
-      if (_.isUndefined(args.monitorProtection)) {
-        args.monitorProtection = true
-      }
-      this.watermark.changeOptions(args, mode, redraw)
-    },
-    removeWatermark() {
-      if (!this.watermark) {
-        return
-      }
-      this.watermark.destroy()
-    }
-  },
-});
+export const useAppStore = defineStore('app', () => {
+  const watermark = shallowRef<Watermark>()
+  const run = useWatermarkActions()
 
-export { useAppStore }
+  function createWatermark(args: Partial<WatermarkOptions>, mode: CreateWatermarkModeType = 'default') {
+    return run(() => {
+      watermark.value?.destroy()
+      const WatermarkClass = mode === 'blind' ? BlindWatermark : Watermark
+      watermark.value = new WatermarkClass({ monitorProtection: true, ...args })
+      return watermark.value.create()
+    })
+  }
+
+  function changeWatermark(args: Partial<WatermarkOptions> = {}, mode: ChangeOptionsMode = 'overwrite', redraw = true) {
+    return run(() => watermark.value?.changeOptions({ monitorProtection: true, ...args }, mode, redraw))
+  }
+
+  function removeWatermark() {
+    return run(() => {
+      watermark.value?.destroy()
+      watermark.value = undefined
+    })
+  }
+
+  return { watermark, createWatermark, changeWatermark, removeWatermark }
+})

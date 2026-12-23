@@ -7,12 +7,13 @@ description: Create low-opacity blind watermarks and reveal them from screenshot
 <script setup lang="ts">
 import { ElAffix, ElMessage, ElSpace } from 'element-plus';
 import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue';
-import { getCurrentInstance } from 'vue';
+import { getCurrentInstance, onBeforeUnmount } from 'vue';
 import dayjs from 'dayjs';
 import { useData } from 'vitepress';
 import { useAppStore } from '../../.vitepress/stores/app';
 
 const appStore = useAppStore();
+onBeforeUnmount(() => appStore.removeWatermark())
 const { isDark } = useData();
 const app = getCurrentInstance();
 

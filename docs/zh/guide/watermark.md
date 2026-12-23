@@ -7,19 +7,20 @@ description: 使用 Watermark API 为浏览器页面添加可配置的文本、�
 <script setup lang="ts">
 import { ElAffix, ElMessage, ElSpace } from 'element-plus';
 import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue';
-import { ref, getCurrentInstance, onMounted } from 'vue';
+import { getCurrentInstance, onMounted, onBeforeUnmount } from 'vue';
 import { Watermark } from '../../../src';
 import { useData } from 'vitepress';
 import dayjs from 'dayjs';
+import { useWatermarkActions } from '../../.vitepress/composables/useWatermarkActions'
 import { useAppStore } from '../../.vitepress/stores/app';
 
 const appStore = useAppStore();
 const { isDark } = useData();
-const decodeBlindImage = ref('');
 const app = getCurrentInstance();
 
 // 子元素水印
-let childElementWatermark = null
+const runChildAction = useWatermarkActions()
+let childElementWatermark: Watermark
 
 onMounted(() => {
   // 子元素水印
@@ -152,12 +153,13 @@ const handleRemoveRichTextWatermark = () => {
   appStore.removeWatermark()
 };
 
-const handleAddChildElementWatermark = () => {
-  childElementWatermark.create();
-};
-const handleRemoveChildElementWatermark = () => {
-  childElementWatermark.destroy();
-};
+const handleAddChildElementWatermark = () => runChildAction(() => childElementWatermark.create())
+const handleRemoveChildElementWatermark = () => runChildAction(() => childElementWatermark.destroy())
+
+onBeforeUnmount(() => {
+  appStore.removeWatermark()
+  handleRemoveChildElementWatermark()
+})
 </script>
 
 <el-backtop></el-backtop>
