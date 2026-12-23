@@ -8,7 +8,6 @@ import cssnano from 'cssnano'
 import commonjs from '@rollup/plugin-commonjs'
 import filesize from 'rollup-plugin-filesize'
 import babel from '@rollup/plugin-babel'
-import { visualizer } from 'rollup-plugin-visualizer'
 
 export const generatePlugins = (tsOptions = {}, postcssOptions = {}) => {
   return [
@@ -28,6 +27,5 @@ export const generatePlugins = (tsOptions = {}, postcssOptions = {}) => {
     commonjs(),
     filesize(),
     babel({ babelHelpers: 'runtime', exclude: ['node_modules/**'] }),
-    visualizer(),
   ]
 }

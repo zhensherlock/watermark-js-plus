@@ -4,7 +4,8 @@
 - Install with `npm install`. PR CI intentionally deletes `package-lock.json` and `node_modules` before `npm i`; release publish is the path that uses `npm ci`.
 - Quick checks: `npm run lint`, `npm run build:types`, `npm test -- tests/utils/index.test.ts --runInBand`.
 - Full PR-shaped verification: `npm run build`, `npm test`, then `npm run docs:build`.
-- `npm run build` cleans `dist`, runs `tsc` declaration emit, then Rollup production builds. It can also rewrite root `stats.html` via the Rollup visualizer.
+- `npm run build` cleans `dist`, runs `tsc` declaration emit, then Rollup production builds.
+- `npm run analyze` temporarily installs the visualizer and generates `reports/bundle/standard.html` and `reports/bundle/ie.html` without writing to `dist`.
 - `npm run dev` runs Rollup watch and VitePress docs together; use `npm run src:dev` or `npm run docs:dev` when only one side is needed.
 
 ## Architecture

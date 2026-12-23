@@ -31,6 +31,12 @@ npm run dev
 
 You can also run `npm run src:dev` or `npm run docs:dev` when working on only one part of the project.
 
+### Bundle analysis
+
+Run `npm run analyze` to generate interactive size reports for the unminified ESM bundles. Open `reports/bundle/standard.html` or `reports/bundle/ie.html` in a browser.
+
+The command builds both entries in memory and leaves `dist` unchanged. It installs the visualizer in a temporary directory and removes it afterward. The first run needs registry access unless npm has cached the packages.
+
 ## Making a change
 
 1. Create a focused branch from the current default branch.
