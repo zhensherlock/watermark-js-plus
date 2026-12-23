@@ -160,7 +160,7 @@ Pin the package version when loading it from a CDN:
     content: 'Confidential',
   })
 
-  watermark.create()
+  watermark.create().catch(console.error)
 </script>
 ```
 
@@ -170,7 +170,7 @@ The core package is framework-agnostic. Live examples are available for vanilla 
 
 Watermark rendering requires browser DOM and Canvas APIs. In SSR applications, create the watermark in a client-side lifecycle hook such as `useEffect()` or `onMounted()`.
 
-The default entry targets modern browsers. Use the dedicated entry for IE11 and partial IE10/IE9 compatibility, including the blind-watermark decode fallback introduced in v1.6.6:
+The default entry targets modern browsers. The dedicated `/ie` entry supports IE11 and offers partial support for IE10 and IE9. It includes a software fallback for the `overlay` and `color-burn` blend modes used in blind watermark decoding.
 
 ```ts
 import { Watermark } from 'watermark-js-plus/ie'
@@ -183,7 +183,18 @@ See the [legacy-browser guide](https://zhensherlock.github.io/watermark-js-plus/
 - DOM tamper recovery is a best-effort deterrent, not a security boundary or DRM system. A user with full control of the page runtime can still bypass it.
 - Blind watermark visibility depends on screenshot scaling, image compression, display characteristics, and background colors.
 - `BlindWatermark.decode()` reveals the watermark visually; it does not extract the original text as structured data.
-- Cross-origin images must provide suitable CORS headers before Canvas can safely export the result.
+
+## Cross-origin images
+
+- **Watermark image** — With `contentType: 'image'`, the library loads the image with `crossOrigin="anonymous"`. The image server must allow the request through CORS.
+- **Target image** — For a cross-origin `<img>` passed to `ImageWatermark`, set `crossorigin="anonymous"` before loading the image and wait for it to load. The server must allow CORS. The `crossOrigin: true` option also sets this attribute on the element.
+- **Blind watermark decoding** — `BlindWatermark.decode()` does not set `crossOrigin`. Pass a same-origin image URL or a data URL so the canvas can be exported.
+
+## Online tools
+
+- [Watermark Configurator](https://zhensherlock.github.io/watermark-js-plus/tools/watermark-configurator.html) — Preview settings and copy the generated code.
+- [Image Watermark](https://zhensherlock.github.io/watermark-js-plus/tools/image-watermark.html) — Add a watermark to an image and download the result.
+- [Blind Watermark Decoder](https://zhensherlock.github.io/watermark-js-plus/tools/blind-watermark-decoder.html) — Reveal a blind watermark in a screenshot or image.
 
 ## Documentation and examples
 
