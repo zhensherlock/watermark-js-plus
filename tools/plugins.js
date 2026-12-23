@@ -6,7 +6,6 @@ import postcss from 'rollup-plugin-postcss'
 import autoprefixer from 'autoprefixer'
 import cssnano from 'cssnano'
 import commonjs from '@rollup/plugin-commonjs'
-import filesize from 'rollup-plugin-filesize'
 import babel from '@rollup/plugin-babel'
 
 export const generatePlugins = (tsOptions = {}, postcssOptions = {}) => {
@@ -25,7 +24,6 @@ export const generatePlugins = (tsOptions = {}, postcssOptions = {}) => {
       ...postcssOptions,
     }),
     commonjs(),
-    filesize(),
     babel({ babelHelpers: 'runtime', exclude: ['node_modules/**'] }),
   ]
 }

@@ -33,6 +33,10 @@ You can also run `npm run src:dev` or `npm run docs:dev` when working on only on
 
 ### Bundle analysis
 
+`npm run build`, `npm run dev`, and `npm run src:dev` print one size table after each successful build. It covers the standard and IE bundles in ESM, CJS, UMD, and IIFE formats. Gzip and Brotli sizes use the minified files.
+
+Run `npm run size` to check the existing files in `dist` without rebuilding.
+
 Run `npm run analyze` to generate interactive size reports for the unminified ESM bundles. Open `reports/bundle/standard.html` or `reports/bundle/ie.html` in a browser.
 
 The command builds both entries in memory and leaves `dist` unchanged. It installs the visualizer in a temporary directory and removes it afterward. The first run needs registry access unless npm has cached the packages.

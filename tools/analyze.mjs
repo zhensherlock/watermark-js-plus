@@ -37,7 +37,7 @@ async function analyze(configs, visualizer, file, name) {
   const bundle = await rollup({
     ...input,
     plugins: [
-      ...plugins.filter(plugin => plugin.name !== 'filesize'),
+      ...plugins,
       visualizer({ filename, title: `watermark-js-plus · ${file}`, template: 'treemap', gzipSize: true }),
     ],
   })
