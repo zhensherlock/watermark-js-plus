@@ -154,7 +154,7 @@ BlindWatermark.decode({
 Pin the package version when loading it from a CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.9/dist/index.iife.min.js"></script>
 <script>
   const watermark = new WatermarkPlus.Watermark({
     content: 'Confidential',

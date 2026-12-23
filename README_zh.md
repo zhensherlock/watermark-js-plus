@@ -154,7 +154,7 @@ BlindWatermark.decode({
 通过 CDN 使用时，建议固定具体版本：
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.9/dist/index.iife.min.js"></script>
 <script>
   const watermark = new WatermarkPlus.Watermark({
     content: '内部资料',
