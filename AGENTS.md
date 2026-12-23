@@ -26,10 +26,10 @@
 
 ## Style And Hooks
 
-- ESLint only targets `src/**/*.{ts,js}`; Rollup also runs ESLint with `throwOnWarning: true`, so warnings can fail `npm run build`.
+- `npm run lint` checks `src/**/*.{ts,js}` and `tools/**/*.{js,mjs}`. Rollup also runs ESLint on source files with `throwOnWarning: true`, so warnings can fail `npm run build`.
 - Formatting is Prettier-enforced: 2 spaces, single quotes, no semicolons, trailing commas, LF.
 - `npm run build:types` is strict ES5 + DOM declaration-only emit to `dist/types` with `noUnusedLocals`; it includes `src/**/*.ts` and `tests/declarations.d.ts`, not Jest test files.
-- Husky pre-commit only checks Node `>=16` and runs `npx lint-staged`; lint-staged only lints staged `src/**/*.{ts,js}` files.
+- Husky pre-commit checks Node `>=16` and runs `npx lint-staged` on staged `src/**/*.{ts,js}` and `tools/**/*.{js,mjs}` files.
 - Commit messages are Conventional Commits via commitlint; allowed types are in `commitlint.config.js`.
 
 ## Docs

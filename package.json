@@ -5,7 +5,7 @@
   "scripts": {
     "clean:dist": "rimraf dist",
     "prepare": "husky",
-    "lint": "npx eslint \"src/**/*.{ts,js}\"",
+    "lint": "npx eslint \"src/**/*.{ts,js}\" \"tools/**/*.{js,mjs}\"",
     "lint-staged": "lint-staged",
     "dev": "concurrently \"npm run src:dev\" \"npm run docs:dev\"",
     "src:dev": "rollup -c --bundleConfigAsCjs --watch",
