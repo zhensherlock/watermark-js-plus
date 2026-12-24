@@ -9,6 +9,8 @@ description: >-
 
 **Related:** [Blind watermark guide](/guide/blind-watermark) · [Blind Watermark Decoder](/tools/blind-watermark-decoder)
 
+`BlindWatermark.decode()` returns `void`. Read the resulting PNG data URL in the `onSuccess` callback.
+
 ## url
 
 * **Type**: `string`

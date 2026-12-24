@@ -7,9 +7,11 @@ description: >-
 
 # Image Watermark
 
-For precise API details, see [ImageWatermark options](/config/#image-watermark-options) and the applicable methods in [Watermark methods](/config/function).
+See [ImageWatermark options](/config/#image-watermark-options) and [ImageWatermark methods](/config/function#image-watermark-methods).
 
 If the watermark image fails to load, `create()` rejects and leaves the target image unchanged. Catch the error before retrying or choosing a different watermark image.
+
+Use these examples in an ES module or an async function. To restore the original image, call `watermark.destroy()` later, for example in a button click handler.
 
 ## Text Watermark
 
@@ -18,30 +20,34 @@ If the watermark image fails to load, `create()` rejects and leaves the target i
 ```
 
 ```js
-import { ImageWatermark } from 'watermark-js-plus' // import watermark plugin
+import { ImageWatermark } from 'watermark-js-plus'
 
-const imgDom = document.querySelector('.text-watermark-image');
-await imgDom.decode()
+const imgDom = document.querySelector('.text-watermark-image')
+if (!(imgDom instanceof HTMLImageElement)) {
+  throw new Error('Target image not found.')
+}
 
-const watermark = new ImageWatermark({
-  content: 'my text watermark',
-  width: imgDom.width,
-  height: imgDom.height,
-  dom: imgDom,
-  rotate: 0,
-  translatePlacement: 'bottom-end',
-  fontColor: '#fff',
-  globalAlpha: 0.5,
-  fontSize: '30px',
-  crossOrigin: true
-})
+try {
+  await imgDom.decode()
+  const watermark = new ImageWatermark({
+    content: 'my text watermark',
+    width: imgDom.width,
+    height: imgDom.height,
+    dom: imgDom,
+    rotate: 0,
+    translatePlacement: 'bottom-end',
+    fontColor: '#fff',
+    globalAlpha: 0.5,
+    fontSize: '30px',
+    crossOrigin: true
+  })
+  await watermark.create()
 
-await watermark.create() // add watermark
-
-watermark.destroy() // remove watermark
+  // watermark.destroy()
+} catch (error) {
+  console.error('Check the target image and watermark source.', error)
+}
 ```
-
-[//]: # "  <img class=\"text-watermark-image\" src=\"https://cdn.jsdelivr.net/gh/zhensherlock/oss@main/uPic/402413381-a24bd4a5-c4e0-45d6-b8ce-94e99e29a111-dowV4C.png\">"
 
 ## Image Watermark
 
@@ -50,24 +56,30 @@ watermark.destroy() // remove watermark
 ```
 
 ```js
-import { ImageWatermark } from 'watermark-js-plus' // import watermark plugin
+import { ImageWatermark } from 'watermark-js-plus'
 
-const imgDom = document.querySelector('.image-watermark-image');
-await imgDom.decode()
+const imgDom = document.querySelector('.image-watermark-image')
+if (!(imgDom instanceof HTMLImageElement)) {
+  throw new Error('Target image not found.')
+}
 
-const watermark = new ImageWatermark({
-  contentType: 'image',
-  image: 'https://cdn.jsdelivr.net/gh/zhensherlock/oss@main/uPic/github-mkWBiK.png',
-  imageWidth: 200,
-  width: imgDom.width,
-  height: imgDom.height,
-  dom: imgDom,
-  rotate: 0,
-  translatePlacement: 'bottom-end',
-  crossOrigin: true
-})
+try {
+  await imgDom.decode()
+  const watermark = new ImageWatermark({
+    contentType: 'image',
+    image: 'https://cdn.jsdelivr.net/gh/zhensherlock/oss@main/uPic/github-mkWBiK.png',
+    imageWidth: 200,
+    width: imgDom.width,
+    height: imgDom.height,
+    dom: imgDom,
+    rotate: 0,
+    translatePlacement: 'bottom-end',
+    crossOrigin: true
+  })
+  await watermark.create()
 
-await watermark.create() // add watermark
-
-watermark.destroy() // remove watermark
+  // watermark.destroy()
+} catch (error) {
+  console.error('Check the target image and watermark source.', error)
+}
 ```

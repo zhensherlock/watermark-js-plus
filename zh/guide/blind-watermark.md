@@ -7,6 +7,8 @@ description: 使用 BlindWatermark API 创建低透明度暗水印，并从截�
 
 `BlindWatermark` 继承 `Watermark` 的内容、布局和生命周期能力，但始终使用 `globalAlpha: 0.005` 和 `mode: 'blind'`。固定值的精确说明参见 [BlindWatermark 配置项](/zh/config/blind)。
 
+请在 ES 模块或异步函数中运行以下示例。等 `create()` 完成后再更新或移除水印。需要移除时（例如组件卸载时）再调用 `destroy()`。
+
 ## 文本暗水印
 
 ```js
@@ -21,9 +23,9 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 
 👉 深色背景请添加参数：`fontColor: '#fff'`&#xA;&#xA;
@@ -47,9 +49,9 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 
 👉 深色背景请添加参数：`fontColor: '#fff'`&#xA;&#xA;
@@ -73,9 +75,13 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // 添加水印
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('水印绘制失败，请检查图片或水印内容。', error)
+}
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 
 ## 富文本暗水印
@@ -93,9 +99,13 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // 添加水印
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('水印绘制失败，请检查图片或水印内容。', error)
+}
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 
 ## 解码暗水印
@@ -104,7 +114,7 @@ watermark.destroy() // 删除水印
 
 如需在应用中集成解码能力，请使用 `BlindWatermark.decode`。全部参数说明参见[解码参数](/zh/config/blind-decode)。
 
-解码器会将源图片绘制到 Canvas，使用指定的合成模式和填充颜色进行多次增强，最后返回 PNG Data URL。
+`BlindWatermark.decode()` 的返回类型为 `void`。图片处理完成后，`onSuccess` 会收到增强后的 PNG Data URL。请将示例路径替换为同源图片地址或 Data URL。
 
 ```js
 import { BlindWatermark } from 'watermark-js-plus' // 引入水印插件
@@ -112,9 +122,12 @@ import { BlindWatermark } from 'watermark-js-plus' // 引入水印插件
 BlindWatermark.decode({
   compositeOperation: 'overlay',
   compositeTimes: 4,
-  url: uploadFile.url, // 需要解析暗水印图片的URL
-  onSuccess: (imageBase64) => {
-    // 解析成功后的回调事件，返回的是解析后图片的base64
+  url: '/images/blind-watermark.png',
+  onSuccess: (dataUrl) => {
+    const image = new Image()
+    image.src = dataUrl
+    image.alt = '暗水印解析结果'
+    document.body.appendChild(image)
   }
 })
 ```

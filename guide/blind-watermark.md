@@ -9,6 +9,8 @@ description: >-
 
 `BlindWatermark` inherits the content, layout, and lifecycle capabilities of `Watermark`, but always uses `globalAlpha: 0.005` and `mode: 'blind'`. See [BlindWatermark options](/config/blind) for the exact enforced values.
 
+Run these examples in an ES module or an async function. Wait for `create()` to finish before updating or removing the watermark. Call `destroy()` when you want to remove it, for example when the component unmounts.
+
 ## Text Blind Watermark
 
 ```js
@@ -23,9 +25,9 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 
 👉 Add parameters for dark background：`fontColor: '#fff'`&#xA;&#xA;
@@ -49,9 +51,9 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 
 👉 Add parameters for dark background：`fontColor: '#fff'`&#xA;&#xA;
@@ -75,9 +77,13 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // add watermark
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('Could not render the watermark. Check the image or content.', error)
+}
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 
 ## Rich Text Blind Watermark
@@ -95,9 +101,13 @@ const watermark = new BlindWatermark({
   }
 })
 
-watermark.create() // add watermark
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('Could not render the watermark. Check the image or content.', error)
+}
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 
 ## Decode Blind Watermark
@@ -106,7 +116,7 @@ For the easiest workflow, open the [Blind Watermark Decoder](/tools/blind-waterm
 
 Use `BlindWatermark.decode` when you need to integrate decoding into your own application. See [decode options](/config/blind-decode) for all available parameters.
 
-The decoder loads the source image into a Canvas, repeatedly applies the selected composite operation and fill color, then returns the enhanced image as a PNG Data URL.
+`BlindWatermark.decode()` returns `void`. After processing the image, it passes a PNG data URL to `onSuccess`. Replace the example path with a same-origin image URL or a data URL.
 
 ```js
 import { BlindWatermark } from 'watermark-js-plus' // import watermark plugin
@@ -114,9 +124,12 @@ import { BlindWatermark } from 'watermark-js-plus' // import watermark plugin
 BlindWatermark.decode({
   compositeOperation: 'overlay',
   compositeTimes: 4,
-  url: uploadFile.url, // image url
-  onSuccess: (imageBase64) => {
-    // success callback
+  url: '/images/blind-watermark.png',
+  onSuccess: (dataUrl) => {
+    const image = new Image()
+    image.src = dataUrl
+    image.alt = 'Decoded blind watermark'
+    document.body.appendChild(image)
   }
 })
 ```
