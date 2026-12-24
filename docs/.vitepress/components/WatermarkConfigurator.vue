@@ -78,10 +78,14 @@ const generatedCode = computed(
 
 const watermark = new Watermark(${serializedOptions.value})
 
-watermark.create()
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('${t('Could not render the watermark.', '水印绘制失败。')}', error)
+}
 
 // ${t('Remove it later when needed', '需要移除时调用')}
-watermark.destroy()`,
+// watermark.destroy()`,
 )
 
 async function renderPreview() {

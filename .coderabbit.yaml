@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: zh-CN
+tone_instructions: 请使用简体中文撰写审查意见和回复，保留代码、命令和标识符的原文。
+
+reviews:
+  review_status: false
+  auto_review:
+    enabled: false
+    auto_incremental_review: false
+    labels: []
+    description_keyword: ''
+    base_branches:
+      - '^dev$'
+
+chat:
+  auto_reply: false

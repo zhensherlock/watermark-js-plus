@@ -1,8 +1,12 @@
 name: Sync to Gitee
 
 on:
+  workflow_call:
+    secrets:
+      GITEE_RSA_PRIVATE_KEY:
+        required: true
   push:
-    branches: [main, gh-pages]
+    branches: [gh-pages]
 
 jobs:
   build:
@@ -10,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Sync to Gitee
-        uses: wearerequired/git-mirror-action@master
+        uses: wearerequired/git-mirror-action@6bbc55f2f0082bca533b72dc711f7d37154d40cc # v1.3.1
         env:
           # 在 Settings->Secrets 配置 GITEE_RSA_PRIVATE_KEY
           SSH_PRIVATE_KEY: ${{ secrets.GITEE_RSA_PRIVATE_KEY }}

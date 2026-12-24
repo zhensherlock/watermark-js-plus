@@ -1,17 +1,35 @@
 name: algolia
+
 on:
-  push:
-    branches:
-      - main
+  workflow_call:
+    secrets:
+      ALGOLIA_APPLICATION_ID:
+        required: true
+      ALGOLIA_API_KEY:
+        required: true
+
 jobs:
   algolia:
     if: github.repository == 'zhensherlock/watermark-js-plus'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Get the content of algolia.json as config
+      - name: Wait for this commit to go live on GitHub Pages
+        run: |
+          site=$(jq -er '.start_urls[0]' crawlerConfig.json)
+          for attempt in {1..30}; do
+            url="${site%/}/deployment.txt?sha=$GITHUB_SHA&attempt=$attempt"
+            if deployed=$(curl -fsS --max-time 10 "$url") && [[ "$deployed" == "$GITHUB_SHA" ]]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::GitHub Pages did not serve $GITHUB_SHA in time"
+          exit 1
+
+      - name: Read crawlerConfig.json
         id: algolia_config
-        run: echo "config=$(cat crawlerConfig.json | jq -r tostring)" >> $GITHUB_OUTPUT
+        run: echo "config=$(jq -c . crawlerConfig.json)" >> "$GITHUB_OUTPUT"
       - name: Push indices to Algolia
         uses: signcl/docsearch-scraper-action@master
         env:

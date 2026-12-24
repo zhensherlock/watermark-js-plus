@@ -7,19 +7,20 @@ description: 使用 Watermark API 为浏览器页面添加可配置的文本、�
 <script setup lang="ts">
 import { ElAffix, ElMessage, ElSpace } from 'element-plus';
 import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue';
-import { ref, getCurrentInstance, onMounted } from 'vue';
+import { getCurrentInstance, onMounted, onBeforeUnmount } from 'vue';
 import { Watermark } from '../../../src';
 import { useData } from 'vitepress';
 import dayjs from 'dayjs';
+import { useWatermarkActions } from '../../.vitepress/composables/useWatermarkActions'
 import { useAppStore } from '../../.vitepress/stores/app';
 
 const appStore = useAppStore();
 const { isDark } = useData();
-const decodeBlindImage = ref('');
 const app = getCurrentInstance();
 
 // 子元素水印
-let childElementWatermark = null
+const runChildAction = useWatermarkActions()
+let childElementWatermark: Watermark
 
 onMounted(() => {
   // 子元素水印
@@ -152,17 +153,20 @@ const handleRemoveRichTextWatermark = () => {
   appStore.removeWatermark()
 };
 
-const handleAddChildElementWatermark = () => {
-  childElementWatermark.create();
-};
-const handleRemoveChildElementWatermark = () => {
-  childElementWatermark.destroy();
-};
+const handleAddChildElementWatermark = () => runChildAction(() => childElementWatermark.create())
+const handleRemoveChildElementWatermark = () => runChildAction(() => childElementWatermark.destroy())
+
+onBeforeUnmount(() => {
+  appStore.removeWatermark()
+  handleRemoveChildElementWatermark()
+})
 </script>
 
 <el-backtop></el-backtop>
 
 使用[水印配置生成器](/zh/tools/watermark-configurator)可以交互式调整参数并生成初始化代码。精确的 API 说明参见 [Watermark 配置项](/zh/config/)和 [Watermark 方法](/zh/config/function)。
+
+请在 ES 模块或异步函数中运行以下示例。等 `create()` 完成后再更新或移除水印。需要移除时（例如组件卸载时）再调用 `destroy()`。
 
 ## 文本水印
 
@@ -201,9 +205,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -238,9 +242,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".multiline-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -270,9 +274,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('水印绘制失败，请检查图片或水印内容。', error)
+}
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".image-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -301,9 +309,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // 添加水印
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('水印绘制失败，请检查图片或水印内容。', error)
+}
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <el-affix target=".rich-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -332,9 +344,9 @@ const watermark = new Watermark({
   movable: true
 })
 
-watermark.create() // 添加水印
+await watermark.create()
 
-watermark.destroy() // 删除水印
+// watermark.destroy()
 ```
 <div class="parent-element" style="border: 1px solid #333;width: 400px;height: 400px;margin-top: 10px;position: relative;overflow: hidden;">
   <div class="scroll-list" style="overflow: auto;width: 400px;height: 400px;">

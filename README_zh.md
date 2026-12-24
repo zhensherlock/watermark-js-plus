@@ -154,13 +154,13 @@ BlindWatermark.decode({
 通过 CDN 使用时，建议固定具体版本：
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.8/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/watermark-js-plus@1.6.9/dist/index.iife.min.js"></script>
 <script>
   const watermark = new WatermarkPlus.Watermark({
     content: '内部资料',
   })
 
-  watermark.create()
+  watermark.create().catch(console.error)
 </script>
 ```
 
@@ -170,7 +170,7 @@ BlindWatermark.decode({
 
 水印渲染依赖浏览器的 DOM 和 Canvas API。在 SSR 应用中，请在 `useEffect()`、`onMounted()` 等客户端生命周期中创建水印。
 
-默认入口面向现代浏览器。如需兼容 IE11，并部分兼容 IE10/IE9，请使用独立入口。v1.6.6 的 IE 构建还包含暗水印解析所需的混合模式软件回退：
+默认入口面向现代浏览器。独立的 `/ie` 入口支持 IE11，部分支持 IE10 和 IE9，并为暗水印解析使用的 `overlay` 和 `color-burn` 混合模式提供软件回退。
 
 ```ts
 import { Watermark } from 'watermark-js-plus/ie'
@@ -183,7 +183,18 @@ import { Watermark } from 'watermark-js-plus/ie'
 - DOM 防篡改恢复是一种尽力而为的防护措施，不是安全边界或 DRM 系统。完全控制页面运行环境的用户仍然可以绕过它。
 - 暗水印的可见程度会受到截图缩放、图片压缩、显示设备和背景颜色等因素影响。
 - `BlindWatermark.decode()` 用于在图片中显现暗水印，目前不会将原始文字解析为结构化数据。
-- 使用跨域图片时，图片服务器必须提供合适的 CORS 响应头，Canvas 才能安全导出处理结果。
+
+## 跨域图片
+
+- **水印素材** — 使用 `contentType: 'image'` 时，库会以 `crossOrigin="anonymous"` 加载图片，图片服务器需要允许跨域访问。
+- **目标图片** — 使用 `ImageWatermark` 处理跨域 `<img>` 时，图片服务器需要允许跨域访问。`crossOrigin: true` 会为目标元素设置 `crossorigin="anonymous"`。建议在加载图片前就设置好这个属性，等图片加载完成后再绘制。
+- **暗水印解析** — `BlindWatermark.decode()` 不会设置 `crossOrigin`。请传入同源图片地址或 Data URL，以便导出 Canvas 结果。
+
+## 在线工具
+
+- [水印配置生成器](https://zhensherlock.github.io/watermark-js-plus/zh/tools/watermark-configurator.html) — 实时预览水印效果，复制生成的代码。
+- [图片水印工具](https://zhensherlock.github.io/watermark-js-plus/zh/tools/image-watermark.html) — 给图片添加水印并下载结果。
+- [暗水印解码器](https://zhensherlock.github.io/watermark-js-plus/zh/tools/blind-watermark-decoder.html) — 显现截图或图片中的暗水印。
 
 ## 文档和示例
 

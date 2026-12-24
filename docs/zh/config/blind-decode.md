@@ -9,6 +9,8 @@ description: 配置 BlindWatermark.decode，对截图或图片中的暗水印进
 
 **相关内容：** [暗水印指南](/zh/guide/blind-watermark) · [暗水印解码器](/zh/tools/blind-watermark-decoder)
 
+`BlindWatermark.decode()` 的返回类型为 `void`，请在 `onSuccess` 回调中获取处理后的 PNG Data URL。
+
 ## url
 - **类型**: `string`
 - **默认值**: `''`

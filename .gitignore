@@ -108,3 +108,4 @@ dist
 /docs/.vitepress/cache/
 
 stats.html
+/reports/bundle/

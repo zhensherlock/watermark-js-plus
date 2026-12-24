@@ -4,7 +4,9 @@
 - Install with `npm install`. PR CI intentionally deletes `package-lock.json` and `node_modules` before `npm i`; release publish is the path that uses `npm ci`.
 - Quick checks: `npm run lint`, `npm run build:types`, `npm test -- tests/utils/index.test.ts --runInBand`.
 - Full PR-shaped verification: `npm run build`, `npm test`, then `npm run docs:build`.
-- `npm run build` cleans `dist`, runs `tsc` declaration emit, then Rollup production builds. It can also rewrite root `stats.html` via the Rollup visualizer.
+- `npm run build` cleans `dist`, runs `tsc` declaration emit, then Rollup production builds.
+- `npm run build`, `npm run dev`, and `npm run src:dev` print one size table per successful build. Use `npm run size` to inspect the standard and IE bundles already in `dist`.
+- `npm run analyze` temporarily installs the visualizer and generates `reports/bundle/standard.html` and `reports/bundle/ie.html` without writing to `dist`.
 - `npm run dev` runs Rollup watch and VitePress docs together; use `npm run src:dev` or `npm run docs:dev` when only one side is needed.
 
 ## Architecture
@@ -26,10 +28,10 @@
 
 ## Style And Hooks
 
-- ESLint only targets `src/**/*.{ts,js}`; Rollup also runs ESLint with `throwOnWarning: true`, so warnings can fail `npm run build`.
+- `npm run lint` checks `src/**/*.{ts,js}` and `tools/**/*.{js,mjs}`. Rollup also runs ESLint on source files with `throwOnWarning: true`, so warnings can fail `npm run build`.
 - Formatting is Prettier-enforced: 2 spaces, single quotes, no semicolons, trailing commas, LF.
 - `npm run build:types` is strict ES5 + DOM declaration-only emit to `dist/types` with `noUnusedLocals`; it includes `src/**/*.ts` and `tests/declarations.d.ts`, not Jest test files.
-- Husky pre-commit only checks Node `>=16` and runs `npx lint-staged`; lint-staged only lints staged `src/**/*.{ts,js}` files.
+- Husky pre-commit checks Node `>=16` and runs `npx lint-staged` on staged `src/**/*.{ts,js}` and `tools/**/*.{js,mjs}` files.
 - Commit messages are Conventional Commits via commitlint; allowed types are in `commitlint.config.js`.
 
 ## Docs

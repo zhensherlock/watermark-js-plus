@@ -7,19 +7,20 @@ description: Add configurable text, image, rich-text, moving, and container wate
 <script setup lang="ts">
 import { ElAffix, ElMessage, ElSpace } from 'element-plus';
 import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue';
-import { ref, getCurrentInstance, onMounted } from 'vue';
+import { getCurrentInstance, onMounted, onBeforeUnmount } from 'vue';
 import { Watermark } from '../../../src';
 import { useData } from 'vitepress';
 import dayjs from 'dayjs';
+import { useWatermarkActions } from '../../.vitepress/composables/useWatermarkActions'
 import { useAppStore } from '../../.vitepress/stores/app';
 
 const appStore = useAppStore();
 const { isDark } = useData();
-const decodeBlindImage = ref('');
 const app = getCurrentInstance();
 
 // child element watermark
-let childElementWatermark = null
+const runChildAction = useWatermarkActions()
+let childElementWatermark: Watermark
 
 onMounted(() => {
   // child element watermark
@@ -30,52 +31,7 @@ onMounted(() => {
     textRowMaxWidth: 254,
     backgroundRepeat: 'no-repeat',
     zIndex: 900,
-    movable: true,
-    // parent: '.parent-element',
-    // // textRowMaxWidth: 200,
-    // // contentType: 'multi-line-text',
-    // content: 'hello my watermark1 watermark2 watermark3 watermark4 watermark5 watermark6 watermark7 watermark8 watermark9 watermark10 watermark11 watermark12 watermark13 watermark14',
-    // fontSize: '20px',
-    // // contentType: 'image',
-    // // image: 'https://cdn.jsdelivr.net/gh/zhensherlock/oss@main/uPic/github-mkWBiK.png',
-    // // imageWidth: 100,
-    // // contentType: 'rich-text',
-    // // content: '<div style="background: #ccc;">Rich text watermark is so <span style="color: #f00">nice</span></div>',
-    // lineHeight: 100,
-    // backgroundRepeat: 'no-repeat',
-    // translatePlacement: 'bottom',
-    // // translateX: 100,
-    // // translateY: 100,
-    // rotate: 0,
-    // // textType: 'stroke',
-    // // shadowStyle: {
-    // //   shadowBlur: 20,
-    // //   shadowColor: 'black'
-    // // },
-    // // extraDrawFunc: (ctx) => {
-    // //   ctx.lineWidth = 5
-		// //   ctx.strokeRect(0,0,150,100)
-    // // },
-    // advancedStyle: {
-    //   // type: 'linear',
-    //   // type: 'radial',
-    //   // type: 'conic',
-    //   // colorStops: [
-    //   //   { offset: 0, color: 'red' },
-    //   //   { offset: 0.5, color: 'green' },
-    //   //   { offset: 1, color: 'blue' }
-    //   // ],
-    //   // colorStops: [
-    //   //   { offset: 0, color: 'red' },
-    //   //   { offset: 0.3, color: 'green' },
-    //   //   { offset: 0.6, color: 'black' },
-    //   //   { offset: 1, color: 'blue' }
-    //   // ],
-    //   // colorStops: [
-    //   //   { offset: 0, color: 'red' },
-    //   //   { offset: 1, color: 'blue' }
-    //   // ],
-    // }
+    movable: true
   });
 })
 
@@ -206,17 +162,20 @@ const handleRemoveRichTextWatermark = () => {
   appStore.removeWatermark();
 };
 
-const handleAddChildElementWatermark = () => {
-  childElementWatermark.create();
-};
-const handleRemoveChildElementWatermark = () => {
-  childElementWatermark.destroy();
-};
+const handleAddChildElementWatermark = () => runChildAction(() => childElementWatermark.create())
+const handleRemoveChildElementWatermark = () => runChildAction(() => childElementWatermark.destroy())
+
+onBeforeUnmount(() => {
+  appStore.removeWatermark()
+  handleRemoveChildElementWatermark()
+})
 </script>
 
 <el-backtop></el-backtop>
 
 Use the [Watermark Configurator](/tools/watermark-configurator) to adjust options interactively and generate initialization code. For precise API details, see [Watermark options](/config/) and [Watermark methods](/config/function).
+
+Run these examples in an ES module or an async function. Wait for `create()` to finish before updating or removing the watermark. Call `destroy()` when you want to remove it, for example when the component unmounts.
 
 ## Text Watermark
 
@@ -255,9 +214,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -292,9 +251,9 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".multiline-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -324,9 +283,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('Could not render the watermark. Check the image or content.', error)
+}
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".image-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -355,9 +318,13 @@ const watermark = new Watermark({
   }
 })
 
-watermark.create() // add watermark
+try {
+  await watermark.create()
+} catch (error) {
+  console.error('Could not render the watermark. Check the image or content.', error)
+}
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <el-affix target=".rich-text-watermark" position="bottom" :offset="0">
   <el-space class="block-operation">
@@ -386,9 +353,9 @@ const watermark = new Watermark({
   movable: true
 })
 
-watermark.create() // add watermark
+await watermark.create()
 
-watermark.destroy() // remove watermark
+// watermark.destroy()
 ```
 <div class="parent-element" style="border: 1px solid #333;width: 400px;height: 400px;margin-top: 10px;position: relative;overflow: hidden;">
   <div class="scroll-list" style="overflow: auto;width: 400px;height: 400px;">

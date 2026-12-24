@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
+concurrency: build-and-deploy-main
+
 jobs:
   build:
     if: github.repository == 'zhensherlock/watermark-js-plus'
@@ -28,6 +33,9 @@ jobs:
       - name: Install Package
         run: npm i
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build Package
         run: npm run build
 
@@ -40,3 +48,22 @@ jobs:
           verbose: true
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  deploy:
+    needs: build
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
+
+  sync-gitee:
+    needs: deploy
+    uses: ./.github/workflows/sync-gitee.yml
+    secrets:
+      GITEE_RSA_PRIVATE_KEY: ${{ secrets.GITEE_RSA_PRIVATE_KEY }}
+
+  algolia:
+    needs: deploy
+    uses: ./.github/workflows/algolia.yml
+    secrets:
+      ALGOLIA_APPLICATION_ID: ${{ secrets.ALGOLIA_APPLICATION_ID }}
+      ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
