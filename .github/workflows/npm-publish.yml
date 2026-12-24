@@ -2,15 +2,14 @@ name: npm-publish
 
 on:
   release:
-    types: [created]
+    types: [published]
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   build:
-    if: github.repository == 'zhensherlock/watermark-js-plus'
+    if: github.repository == 'zhensherlock/watermark-js-plus' && !github.event.release.prerelease
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,6 +23,14 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org/
           package-manager-cache: false
+
+      - name: Verify release tag matches package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected release tag v$version, got $GITHUB_REF_NAME"
+            exit 1
+          fi
 
       - name: Install Package
         run: npm ci
@@ -43,6 +50,9 @@ jobs:
   publish:
     if: github.repository == 'zhensherlock/watermark-js-plus'
     needs: build
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
