@@ -1,9 +1,7 @@
 name: deploy
 
 on:
-  push:
-    branches:
-      - main
+  workflow_call:
 
 jobs:
   deploy:
@@ -30,6 +28,9 @@ jobs:
 
       - name: Build Docs Package
         run: npm run docs:build
+
+      - name: Record the commit for the Pages readiness check
+        run: echo "$GITHUB_SHA" > docs/.vitepress/dist/deployment.txt
 
       - name: Deploy Docs
         uses: peaceiris/actions-gh-pages@v4
